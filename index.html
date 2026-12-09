@@ -6,7 +6,6 @@
   <title>Wellington Ferreira — Product Designer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,300..700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/layout.css" />
@@ -21,16 +20,12 @@
       </div>
 
       <nav class="sidebar-nav" aria-label="Navegação principal">
-        <button class="btn btn-link is-active" data-tab="work" type="button">Work</button>
-        <button class="btn btn-link" data-tab="sobre" type="button">Sobre</button>
-        <button class="btn btn-link" data-tab="curriculo" type="button">Currículo</button>
+        <button type="button" class="btn btn-link is-active" data-tab="tab-work">Works</button>
+        <button type="button" class="btn btn-link" data-tab="tab-about">Sobre</button>
+        <button type="button" class="btn btn-link" data-tab="tab-resume">Currículo</button>
       </nav>
 
-      <img
-        src="assets/profile/avatar.png"
-        alt="Wellington Ferreira"
-        class="sidebar-avatar"
-      />
+      <img src="assets/profile/avatar.png" alt="Wellington Ferreira" class="sidebar-avatar photo-desaturate">
 
       <h1 class="sidebar-name">
         <span class="font-condensed">Wellington</span><br />
@@ -47,6 +42,83 @@
         <a href="https://wa.me/+5562998553628" target="_blank" rel="noopener noreferrer" class="btn btn-link">WhatsApp</a>
       </div>
     </aside>
+
+    <main class="main-content">
+      <section id="tab-work" class="tab-panel is-active" aria-label="Projetos">
+        <header class="content-header">
+          <h2 class="content-title font-expanded">Works</h2>
+        </header>
+
+        <div class="works-grid">
+          <a href="#" class="work-card">
+            <div class="work-card-media">
+              <img src="assets/projects/projeto-01.png" alt="Nome do Projeto 01" loading="lazy" />
+            </div>
+          </a>
+
+          <a href="#" class="work-card">
+            <div class="work-card-media">
+              <img src="assets/projects/projeto-02.png" alt="Nome do Projeto 02" loading="lazy" />
+            </div>
+          </a>
+
+                    <a href="#" class="work-card">
+            <div class="work-card-media">
+              <img src="assets/projects/projeto-01.png" alt="Nome do Projeto 01" loading="lazy" />
+            </div>
+          </a>
+
+          <a href="#" class="work-card">
+            <div class="work-card-media">
+              <img src="assets/projects/projeto-02.png" alt="Nome do Projeto 02" loading="lazy" />
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- ABA: SOBRE -->
+      <section id="tab-about" class="tab-panel" aria-label="Sobre" hidden>
+        <header class="content-header">
+          <h2 class="content-title font-expanded">Sobre</h2>
+        </header>
+
+        <div class="about-hero">
+          <!-- Primeira metade -->
+          <div class="about-hero-left">
+            <h3 class="about-hero-title font-condensed">
+              Pode me chamar de <span class="font-expanded">Well</span> :)
+            </h3>
+
+            <div class="about-hero-text">
+              <p>
+                Sou de Vianópolis, GO, e atuo como Product &amp; UI Designer há mais de 5 anos,
+                com passagens pelos mercados de branding, software e imobiliário. Fora do Figma,
+                meu tempo se divide entre os treinos na academia, boas playlists — o Spotify me
+                acompanha o dia inteiro — e corridas em mundo aberto no PC.
+              </p>
+              <p>
+                Me formei em Engenharia de Software e, como designer de interface, gosto de
+                transformar identidade visual e estratégia de marca em interfaces digitais
+                funcionais, responsivas e escaláveis. Tenho experiência na criação e manutenção
+                de Design Systems que aproximam design e desenvolvimento — sempre buscando
+                aquele detalhe sutil que torna a experiência leve para quem usa.
+              </p>
+            </div>
+
+            <img src="assets/profile/about-small.jpg" alt="Wellington Ferreira" class="about-hero-photo-sm photo-desaturate">
+          </div>
+
+          <!-- Segunda metade -->
+          <div class="about-hero-right">
+            <img src="assets/profile/about-large.jpg" alt="Wellington Ferreira" class="about-hero-photo-lg">
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-curriculo" class="tab-panel" aria-label="Currículo" hidden>
+        <!-- Conteúdo da aba Currículo -->
+      </section>
+    </main>
   </div>
 
   <script type="module" src="js/main.js"></script>
