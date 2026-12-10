@@ -234,7 +234,23 @@ function initTabs() {
   function activateTab(tabId) {
     const currentPanel = document.querySelector('.tab-panel.is-active');
     const nextPanel = document.getElementById(tabId);
-    if (!nextPanel || currentPanel === nextPanel || isTransitioning) return;
+    if (!nextPanel || isTransitioning) return;
+
+    // Se já estiver na página clicada, rola suavemente para o topo dela
+    if (currentPanel === nextPanel) {
+      if (window.innerWidth <= 1024) {
+        const main = document.querySelector('.main-content');
+        const nav = document.querySelector('.sidebar-nav');
+        if (main && nav && nav.classList.contains('is-stuck')) {
+          const top = main.getBoundingClientRect().top + window.scrollY - nav.offsetHeight;
+          window.scrollTo({ top, behavior: 'smooth' });
+          return;
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
 
     isTransitioning = true;
 
@@ -377,3 +393,32 @@ function initOverlays() {
 }
 
 initOverlays();
+
+function initCopyButtons() {
+  const copyButtons = document.querySelectorAll('[data-copy]');
+  if (!copyButtons.length) return;
+
+  copyButtons.forEach((btn) => {
+    const originalText = btn.textContent.trim();
+    let timeoutId = null;
+
+    btn.addEventListener('click', async () => {
+      const textToCopy = btn.dataset.copy;
+      if (!textToCopy) return;
+
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        btn.textContent = 'Copiado!';
+
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      } catch {
+        btn.textContent = 'Erro ao copiar';
+      }
+    });
+  });
+}
+
+initCopyButtons();

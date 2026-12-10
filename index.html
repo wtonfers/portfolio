@@ -50,7 +50,7 @@
         </header>
 
         <div class="works-grid">
-          <a href="#" class="work-card">
+          <a href="#" class="work-card" data-open-overlay="overlay-projeto">
             <div class="work-card-media">
               <img src="assets/projects/projeto-01.png" alt="Nome do Projeto 01" loading="lazy" />
             </div>
@@ -370,7 +370,91 @@
       </header>
 
       <div class="overlay-body">
-        <!-- Conteúdo do Contato entra aqui -->
+        <div class="contact-intro">
+          <h3 class="contact-title font-condensed">
+            Curtiu o trabalho?<br />
+            <span class="font-expanded">Manda um oi.</span>
+          </h3>
+
+          <p class="contact-lead font-normal">
+            Atuo na criação de interfaces, Design Systems e produtos digitais de ponta a ponta. Escolha o canal que preferir abaixo — costumo responder no mesmo dia.
+          </p>
+        </div>
+
+        <hr>
+
+        <div class="contact-channel">
+          <div class="contact-channel-info">
+            <span class="contact-channel-label font-condensed">E-mail</span>
+            <span class="contact-channel-value font-normal">wtonfers@gmail.com</span>
+          </div>
+
+          <div class="contact-channel-actions">
+            <button type="button" class="btn btn-secondary" data-copy="wtonfers@gmail.com">
+              Copiar
+            </button>
+            <a href="mailto:wtonfers@gmail.com" class="btn btn-secondary">
+              Enviar
+            </a>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="contact-channel">
+          <div class="contact-channel-info">
+            <span class="contact-channel-label font-condensed">LinkedIn</span>
+            <span class="contact-channel-value font-normal">linkedin.com/in/wtonfers</span>
+          </div>
+
+          <div class="contact-channel-actions">
+            <a href="https://www.linkedin.com/in/wtonfers/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Conectar
+            </a>
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="contact-channel">
+          <div class="contact-channel-info">
+            <span class="contact-channel-label font-condensed">WhatsApp</span>
+            <span class="contact-channel-value font-normal">(62) 9 9855-3628</span>
+          </div>
+
+          <div class="contact-channel-actions">
+            <a href="https://wa.me/5562998553628" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Conectar
+            </a>
+          </div>
+        </div>
+
+        <hr>
+      </div>
+    </aside>
+  </div>
+
+  <!-- OVERLAY: PROJETO -->
+  <div id="overlay-projeto" class="overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-projeto-title" hidden>
+    <div class="overlay-backdrop" data-close-overlay></div>
+
+    <aside class="overlay-panel overlay-panel--project">
+      <header class="overlay-header">
+        <div class="overlay-header-top">
+          <h2 id="overlay-projeto-title" class="overlay-title font-condensed">Nome do Projeto</h2>
+          <button type="button" class="btn btn-secondary" data-close-overlay>
+            Fechar
+            <span class="overlay-esc-hint">[ESC]</span>
+            <svg class="overlay-close-icon" viewBox="0 0 24 24" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+              <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+          </button>
+        </div>
+        <hr>
+      </header>
+
+      <div class="overlay-body">
+        <!-- Conteúdo do Projeto entra aqui -->
       </div>
     </aside>
   </div>
