@@ -302,3 +302,432 @@
     height: auto;
   }
 }
+
+/* Separadores */
+hr {
+  display: block;
+  border: none;
+  margin-block: 24px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--neutral-200);
+}
+
+hr.is-vertical {
+  width: 1px;
+  height: 56px;
+  margin-right: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+  hr {
+    margin-block: 16px;
+  }
+}
+
+/* Sobre — Grid de Cards */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.about-card {
+  padding: 24px;
+  min-width: 0;
+}
+
+.about-card--full {
+  grid-column: 1 / -1;
+}
+
+.about-card--dark {
+  background-color: var(--neutral-900);
+  color: var(--neutral-300);
+}
+
+.about-card--dark hr {
+  background-color: var(--neutral-700);
+}
+
+.about-card--light {
+  background-color: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  color: var(--neutral-900);
+}
+
+.about-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-500);
+}
+
+.about-card-label {
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 16px;
+}
+
+.about-card-degree {
+  font-size: 24px;
+  line-height: 32px;
+  margin-bottom: 8px;
+}
+
+.about-card-institution,
+.about-card-courses {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .about-grid {
+    gap: 16px;
+  }
+
+  .about-card {
+    padding: 16px;
+  }
+}
+
+/* Sobre — Manifesto de Especialidades */
+.about-statement {
+  font-size: clamp(48px, 6vw, 80px);
+  line-height: calc(1em + 8px);
+  color: var(--neutral-900);
+}
+
+@media (max-width: 768px) {
+  .about-statement {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+/* Sobre — Ações (CTAs) */
+.about-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Currículo — Card Principal */
+.resume-card {
+  background-color: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  padding: 40px;
+}
+
+.resume-card hr {
+  margin-block: 24px;
+}
+
+.resume-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-name {
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--neutral-900);
+}
+
+.resume-role {
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--neutral-900);
+}
+
+.resume-contact {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-600);
+}
+
+.resume-contact a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.resume-contact a:hover {
+  color: var(--neutral-900);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .resume-card {
+    padding: 24px;
+  }
+
+  .resume-card hr {
+    margin-block: 24px;
+  }
+
+  .resume-name {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .resume-role {
+    font-size: 20px;
+    line-height: 28px;
+  }
+}
+
+/* Currículo — Seções de Conteúdo */
+.resume-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resume-label {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+.resume-text {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-600);
+}
+
+/* Currículo — Experiência */
+.resume-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resume-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resume-item-header {
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-company {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+.resume-position {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+.resume-bullets {
+  display: flex;
+  flex-direction: column;
+  list-style: disc;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-600);
+}
+
+/* Currículo — Escolaridade */
+.resume-education {
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-degree,
+.resume-institution {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+/* Currículo — Texto em Destaque (Cursos e Competências) */
+.resume-text--dark {
+  color: var(--neutral-900);
+}
+
+/* Overlays (Drawers) */
+body.has-overlay {
+  overflow: hidden;
+  padding-right: var(--scrollbar-width, 0px);
+}
+
+/* Compensa também o menu fixo caso a janela esteja em largura de tablet com barra de rolagem */
+@media (max-width: 1024px) {
+  body.has-overlay .sidebar-nav.is-stuck {
+    padding-right: calc(24px + var(--scrollbar-width, 0px));
+  }
+}
+
+@media (max-width: 768px) {
+  body.has-overlay .sidebar-nav.is-stuck {
+    padding-right: calc(16px + var(--scrollbar-width, 0px));
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.overlay[hidden] {
+  display: none;
+}
+
+.overlay.is-open {
+  pointer-events: auto;
+}
+
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overlay.is-open .overlay-backdrop {
+  opacity: 1;
+}
+
+.overlay-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  background-color: #ffffff;
+  padding: 0 24px 24px;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.overlay-panel--contact {
+  max-width: 688px;
+}
+
+.overlay-panel--project {
+  max-width: 768px;
+}
+
+.overlay.is-open .overlay-panel {
+  transform: translateX(0);
+}
+
+/* Header fixo e simétrico do Overlay */
+.overlay-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 -24px;
+  padding: 24px 24px 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.overlay-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.overlay-title {
+  font-size: 32px;
+  line-height: 40px;
+  color: var(--neutral-900);
+}
+
+.overlay-close-icon {
+  display: none;
+  width: 18px;
+  height: 24px;
+  color: var(--neutral-900);
+  transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover .overlay-close-icon,
+.btn:focus-visible .overlay-close-icon {
+  width: 24px;
+}
+
+@media (max-width: 1024px) {
+  .overlay-esc-hint {
+    display: none;
+  }
+
+  .overlay-close-icon {
+    display: block;
+  }
+}
+
+.overlay-header hr {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+.overlay-body {
+  padding-top: 24px;
+}
+
+/* Mobile: tela cheia com fade + subida suave */
+@media (max-width: 768px) {
+  .overlay-panel {
+    max-width: 100%;
+    padding: 0 16px 16px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .overlay.is-open .overlay-panel {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .overlay-header {
+    margin: 0 -16px;
+    padding: 16px 16px 0;
+  }
+
+  .overlay-header hr {
+    margin-top: 16px;
+    margin-bottom: 0;
+  }
+
+  .overlay-body {
+    padding-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay-backdrop,
+  .overlay-panel {
+    transition: none;
+  }
+}
