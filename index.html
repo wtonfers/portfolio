@@ -441,7 +441,7 @@
     <aside class="overlay-panel overlay-panel--project">
       <header class="overlay-header">
         <div class="overlay-header-top">
-          <h2 id="overlay-projeto-title" class="overlay-title font-condensed">Nome do Projeto</h2>
+          <h2 id="overlay-projeto-title" class="overlay-title font-condensed">Projeto 01</h2>
           <button type="button" class="btn btn-secondary" data-close-overlay>
             Fechar
             <span class="overlay-esc-hint">[ESC]</span>
@@ -455,9 +455,149 @@
 
       <div class="overlay-body">
         <!-- Conteúdo do Projeto entra aqui -->
+         <p class="project-category font-expanded">Product &amp; UI</p>
+
+        <h3 class="project-title font-expanded">Mais Delivery</h3>
+
+        <figure class="project-hero-media">
+          <img src="assets/projects/projeto-01.png" alt="Mais Delivery" />
+        </figure>
+
+        <ul class="project-meta font-condensed">
+          <li>Cliente: Mais Delivery Brasil</li>
+          <li>Escopo: Design System &amp; App</li>
+          <li>Papel: Product Designer</li>
+          <li>Ano: 2024</li>
+        </ul>
+
+        <hr>
+
+        <p class="project-lead font-expanded">
+          Modernizando o delivery em cidades do interior com navegação simples e dinâmica interativa.
+        </p>
+
+        <p class="project-paragraph font-normal">
+          Com uma estrutura pensada para a realidade das cidades menores, o projeto reorganiza o fluxo de pedidos e descoberta de estabelecimentos locais em uma interface direta e responsiva.
+        </p>
+
+        <aside class="project-callout">
+          <h4 class="project-callout-title font-condensed">O desafio da aquisição em mercados regionais</h4>
+          <p class="project-callout-text font-normal">
+            Diferente das grandes capitais, o hábito de pedido em cidades do interior ainda passava majoritariamente pelo WhatsApp. A interface precisava reduzir a fricção do primeiro pedido e transmitir familiaridade imediata.
+          </p>
+        </aside>
+
+        <hr>
+
+        <h4 class="project-section-title font-condensed">Tipografia</h4>
+
+        <div class="project-typography" style="font-family: 'Google Sans Flex', sans-serif;">
+          <span class="project-typography-glyph" aria-hidden="true">Aa</span>
+
+          <div class="project-typography-content">
+            <p class="project-typography-name">Google Sans Flex</p>
+            <p class="project-typography-phrase">
+              Um pequeno jabuti xereta viu dez cegonhas felizes.
+            </p>
+          </div>
+        </div>
+
+        <hr>
+
+        <h4 class="project-section-title font-condensed">Cores</h4>
+
+        <div class="project-colors">
+          <div class="project-color-group">
+            <h5 class="project-color-name font-condensed">Red</h5>
+
+            <div class="project-color-bar">
+              <span class="project-color-swatch" style="background-color: #7F1D1D;"></span>
+              <span class="project-color-swatch" style="background-color: #991B1B;"></span>
+              <span class="project-color-swatch" style="background-color: #B91C1C;"></span>
+              <span class="project-color-swatch is-main" style="background-color: #DC2626;"></span>
+              <span class="project-color-swatch" style="background-color: #EF4444;"></span>
+              <span class="project-color-swatch" style="background-color: #F87171;"></span>
+              <span class="project-color-swatch" style="background-color: #FCA5A5;"></span>
+              <span class="project-color-swatch" style="background-color: #FECACA;"></span>
+              <span class="project-color-swatch" style="background-color: #FEE2E2;"></span>
+              <span class="project-color-swatch" style="background-color: #FEF2F2;"></span>
+            </div>
+
+            <div class="project-color-codes">
+              <span><span class="project-color-label">HEX</span> <span class="project-color-value">#DC2626</span></span>
+              <span><span class="project-color-label">RGB</span> <span class="project-color-value">220, 38, 38</span></span>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <h4 class="project-section-title font-condensed">Shots</h4>
+
+        <!-- Shot único (largura total) -->
+        <figure class="project-shot">
+          <img src="assets/projects/projeto-01.png" alt="Aplicação em totem externo" />
+        </figure>
+
+        <!-- Subtítulo + Grid de 2 colunas -->
+        <h5 class="project-subtitle font-condensed">Wireframes</h5>
+
+        <div class="project-shots-grid">
+          <figure class="project-shot">
+            <img src="assets/projects/Mais Delivery 1.2.png" alt="Wireframe tela inicial" />
+          </figure>
+          <figure class="project-shot">
+            <img src="assets/projects/Mais Delivery 1.3.png" alt="Wireframe tela inicial" />
+          </figure>
+          <figure class="project-shot">
+            <img src="assets/projects/Mais Delivery 1.4.png" alt="Wireframe tela inicial" />
+          </figure>
+          <figure class="project-shot">
+            <img src="assets/projects/Mais Delivery 1.5.png" alt="Wireframe tela inicial" />
+          </figure>
+        </div>
+
+        <hr>
+
+        <h4 class="project-section-title font-condensed">Veja outros projetos</h4>
+
+        <div class="project-related-grid">
+          <button type="button" class="project-related-card" data-project="projeto-2">
+            <img src="assets/projects/projeto-01.png" alt="Nome do projeto 2" />
+          </button>
+          <button type="button" class="project-related-card" data-project="projeto-3">
+            <img src="assets/projects/projeto-02.png" alt="Nome do projeto 3" />
+          </button>
+        </div>
       </div>
     </aside>
   </div>
+
+  <div class="lightbox" id="shot-lightbox" role="dialog" aria-modal="true" aria-label="Visualização da imagem" hidden>
+  <div class="lightbox-backdrop" data-close-lightbox></div>
+
+    <button type="button" class="lightbox-btn lightbox-close" data-close-lightbox aria-label="Fechar imagem">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+      </svg>
+    </button>
+
+    <button type="button" class="lightbox-btn lightbox-prev" data-prev-lightbox aria-label="Imagem anterior">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+
+    <div class="lightbox-stage" data-close-lightbox>
+      <img class="lightbox-img" src="" alt="" />
+    </div>
+
+    <button type="button" class="lightbox-btn lightbox-next" data-next-lightbox aria-label="Próxima imagem">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+      </svg>
+    </button>
+  </div> 
 
   <script type="module" src="js/main.js"></script>
 </body>

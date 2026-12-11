@@ -10,6 +10,7 @@
   --neutral-700: #404040;
   --neutral-800: #262626;
   --neutral-900: #171717;
+  --neutral-950: #0a0a0a;
 
   /* Tipografia */
   --font-sans: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -21,10 +22,10 @@
 
   /* Espaçamento */
   --space-base: 24px;
+}
 
-  @media (max-width: 768px) {
-    :root {
-      --space-base: 16px;
-    }
+@media (max-width: 768px) {
+  :root {
+    --space-base: 16px;
   }
 }

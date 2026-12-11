@@ -810,3 +810,463 @@ body.has-overlay {
     gap: 16px;
   }
 }
+
+/* Overlay — Projeto (Hero e Ficha Técnica) */
+.project-category {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+.project-title {
+  font-size: 80px;
+  line-height: 88px;
+  color: var(--neutral-900);
+}
+
+.project-hero-media {
+  background-color: var(--neutral-100);
+  overflow: hidden;
+}
+
+.project-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-500);
+}
+
+@media (max-width: 768px) {
+  .project-title {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
+/* Overlay — Projeto (Narrativa e Callout) */
+.project-lead {
+  font-size: 48px;
+  line-height: 56px;
+  color: var(--neutral-900);
+}
+
+.project-paragraph {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+.project-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background-color: var(--neutral-100);
+}
+
+.project-callout-title {
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--neutral-900);
+}
+
+.project-callout-text {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--neutral-900);
+}
+
+@media (max-width: 768px) {
+  .project-lead {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+/* Overlay — Projeto (Títulos de Seção e Tipografia) */
+.project-section-title {
+  font-size: 40px;
+  line-height: 48px;
+  color: var(--neutral-900);
+}
+
+.project-typography {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 64px 64px;
+  background-color: var(--neutral-100);
+  text-align: center;
+  overflow: hidden;
+}
+
+.project-typography-glyph {
+  display: block;
+  font-size: 288px;
+  line-height: 288px;
+  font-weight: 500;
+  color: var(--neutral-200);
+  pointer-events: none;
+  user-select: none;
+}
+
+.project-typography-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 80px;
+  margin-top: -120px;
+}
+
+.project-typography-name {
+  font-size: 56px;
+  line-height: 64px;
+  font-weight: 500;
+  color: var(--neutral-900);
+}
+
+.project-typography-phrase {
+  max-width: 324px;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 400;
+  color: var(--neutral-900);
+}
+
+@media (max-width: 768px) {
+  .project-section-title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .project-typography {
+    padding: 16px 32px 32px;
+  }
+
+  .project-typography-glyph {
+    font-size: 188px;
+    line-height: 188px;
+  }
+
+  .project-typography-content {
+    gap: 32px;
+    margin-top: -80px;
+  }
+
+  .project-typography-name {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .project-typography-phrase {
+    font-size: 18px;
+    line-height: 26px;
+  }
+}
+
+/* Overlay — Projeto (Paleta de Cores) */
+.project-colors {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.project-color-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-color-name {
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--neutral-900);
+}
+
+.project-color-bar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0;
+}
+
+.project-color-swatch {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+.project-color-swatch.is-main {
+  border-radius: 50%;
+}
+
+.project-color-codes {
+  display: flex;
+  flex-direction: column;
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: uppercase;
+  color: var(--neutral-900);
+}
+
+.project-color-label {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.project-color-value {
+  user-select: all;
+}
+
+@media (max-width: 768px) {
+  .project-color-bar {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Overlay — Projeto (Subtítulos e Shots) */
+.project-subtitle {
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--neutral-900);
+}
+
+.project-shot {
+  background-color: var(--neutral-100);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.project-shot:hover {
+  transform: scale(1.02);
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-shots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .project-shots-grid {
+    gap: 16px;
+  }
+}
+
+/* Overlay — Projeto (Veja outros projetos) */
+.project-related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.project-related-card {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background-color: var(--neutral-100);
+  overflow: hidden;
+  cursor: none;
+  transition: transform 0.2s ease;
+}
+
+.project-related-card:hover {
+  transform: scale(1.01);
+}
+
+.project-related-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .project-related-grid {
+    gap: 16px;
+  }
+}
+
+/* Lightbox — Visualização de Shots em Tela Cheia */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.lightbox-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 24px 88px;
+  touch-action: none;
+  overflow: hidden;
+}
+
+.lightbox-img {
+  --lb-x: 0px;
+  --lb-y: 0px;
+  --lb-scale: 0.98;
+
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  transform: translate3d(var(--lb-x), var(--lb-y), 0) scale(var(--lb-scale));
+  transition: transform 0.25s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox.is-open .lightbox-img {
+  --lb-scale: 1;
+}
+
+.lightbox.is-open .lightbox-img.is-zoomed {
+  --lb-scale: 1.75;
+  cursor: zoom-out;
+}
+
+.lightbox-img.is-dragging {
+  transition: none;
+  cursor: grabbing;
+}
+
+.lightbox-btn {
+  position: fixed;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-btn:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  transform: scale(1.05);
+}
+
+.lightbox-btn[hidden] {
+  display: none;
+}
+
+.lightbox-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.lightbox-close {
+  top: 24px;
+  right: 24px;
+}
+
+.lightbox-prev {
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-prev:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+.lightbox-next {
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lightbox-next:hover {
+  transform: translateY(-50%) scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .lightbox-stage {
+    padding: 72px 16px;
+  }
+
+  .lightbox-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .lightbox-close {
+    top: 16px;
+    right: 16px;
+  }
+
+  .lightbox-prev {
+    left: 16px;
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+
+  .lightbox-prev:hover {
+    transform: scale(1.05);
+  }
+
+  .lightbox-next {
+    right: 16px;
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+
+  .lightbox-next:hover {
+    transform: scale(1.05);
+  }
+}

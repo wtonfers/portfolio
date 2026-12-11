@@ -29,6 +29,10 @@ function initCustomCursor() {
   let targetY = -100;
   let currentX = -100;
   let currentY = -100;
+  let targetOffsetX = -6;
+  let targetOffsetY = -16;
+  let currentOffsetX = -6;
+  let currentOffsetY = -16;
   let targetScale = 1;
   let currentScale = 1;
   let initialized = false;
@@ -36,9 +40,11 @@ function initCustomCursor() {
   function animate() {
     currentX += (targetX - currentX) * 0.1;
     currentY += (targetY - currentY) * 0.1;
+    currentOffsetX += (targetOffsetX - currentOffsetX) * 0.2;
+    currentOffsetY += (targetOffsetY - currentOffsetY) * 0.2;
     currentScale += (targetScale - currentScale) * 0.25;
 
-    cursor.style.transform = `translate3d(${currentX - 4}px, ${currentY - 12}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
+    cursor.style.transform = `translate3d(${(currentX + currentOffsetX).toFixed(2)}px, ${(currentY + currentOffsetY).toFixed(2)}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(3)})`;
     requestAnimationFrame(animate);
   }
 
@@ -56,11 +62,19 @@ function initCustomCursor() {
 
     cursor.classList.add('is-visible');
 
-    const isCard = e.target.closest('.work-card');
-    const isInteractive = e.target.closest('a, button, .btn, [role="button"]');
+    const isCard = e.target.closest('.work-card, .project-related-card');
+    const isInteractive = e.target.closest('a, button, .btn, [role="button"], .project-shot, .lightbox-img');
 
     cursor.classList.toggle('is-card', Boolean(isCard));
     cursor.classList.toggle('is-button', !isCard && Boolean(isInteractive));
+
+    if (isCard || isInteractive) {
+      targetOffsetX = -8;
+      targetOffsetY = -24;
+    } else {
+      targetOffsetX = -6;
+      targetOffsetY = -16;
+    }
   });
 
   document.documentElement.addEventListener('mouseleave', () => {
@@ -386,6 +400,7 @@ function initOverlays() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (document.querySelector('.lightbox.is-open')) return;
       const openOverlayEl = document.querySelector('.overlay.is-open');
       if (openOverlayEl) closeOverlay(openOverlayEl);
     }
@@ -422,3 +437,281 @@ function initCopyButtons() {
 }
 
 initCopyButtons();
+
+function initLightbox() {
+  const lightbox = document.getElementById('shot-lightbox');
+  if (!lightbox) return;
+
+  const stage = lightbox.querySelector('.lightbox-stage');
+  const imgEl = lightbox.querySelector('.lightbox-img');
+  const prevBtn = lightbox.querySelector('[data-prev-lightbox]');
+  const nextBtn = lightbox.querySelector('[data-next-lightbox]');
+
+  const ZOOM_SCALE = 1.75;
+  const RUBBER_RESISTANCE = 0.35;
+  const SWIPE_VISUAL_FACTOR = 0.25;
+
+  let currentShots = [];
+  let currentIndex = 0;
+
+  let isZoomed = false;
+  let originX = 0.5;
+  let originY = 0.5;
+  let panX = 0;
+  let panY = 0;
+
+  let isPointerDown = false;
+  let hasMoved = false;
+  let startX = 0;
+  let startY = 0;
+  let lastDeltaX = 0;
+  let lastDeltaY = 0;
+
+  function getPanBounds() {
+    const stageStyle = getComputedStyle(stage);
+    const padX = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
+    const padY = parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
+
+    const containerW = stage.clientWidth - padX;
+    const containerH = stage.clientHeight - padY;
+
+    const baseW = imgEl.offsetWidth;
+    const baseH = imgEl.offsetHeight;
+    const scaledW = baseW * ZOOM_SCALE;
+    const scaledH = baseH * ZOOM_SCALE;
+
+    let minX = 0;
+    let maxX = 0;
+    if (scaledW > containerW) {
+      minX = originX * baseW * (ZOOM_SCALE - 1) + (containerW + baseW) / 2 - scaledW;
+      maxX = originX * baseW * (ZOOM_SCALE - 1) - (containerW - baseW) / 2;
+    }
+
+    let minY = 0;
+    let maxY = 0;
+    if (scaledH > containerH) {
+      minY = originY * baseH * (ZOOM_SCALE - 1) + (containerH + baseH) / 2 - scaledH;
+      maxY = originY * baseH * (ZOOM_SCALE - 1) - (containerH - baseH) / 2;
+    }
+
+    return { minX, maxX, minY, maxY };
+  }
+
+  function applyElastic(value, min, max) {
+    if (value < min) return min + (value - min) * RUBBER_RESISTANCE;
+    if (value > max) return max + (value - max) * RUBBER_RESISTANCE;
+    return value;
+  }
+
+  function elasticPan(x, y) {
+    const { minX, maxX, minY, maxY } = getPanBounds();
+    return {
+      x: applyElastic(x, minX, maxX),
+      y: applyElastic(y, minY, maxY),
+    };
+  }
+
+  function clampPan(x, y) {
+    const { minX, maxX, minY, maxY } = getPanBounds();
+    return {
+      x: Math.min(maxX, Math.max(minX, x)),
+      y: Math.min(maxY, Math.max(minY, y)),
+    };
+  }
+
+  function applyPan(x, y) {
+    imgEl.style.setProperty('--lb-x', `${x}px`);
+    imgEl.style.setProperty('--lb-y', `${y}px`);
+  }
+
+  function resetTransform(keepOrigin = false) {
+    isZoomed = false;
+    panX = 0;
+    panY = 0;
+    imgEl.classList.remove('is-zoomed', 'is-dragging');
+    applyPan(0, 0);
+
+    if (!keepOrigin) {
+      originX = 0.5;
+      originY = 0.5;
+      imgEl.style.transformOrigin = 'center center';
+    }
+  }
+
+  function renderShot() {
+    const activeImg = currentShots[currentIndex];
+    if (!activeImg) return;
+
+    resetTransform();
+    imgEl.src = activeImg.currentSrc || activeImg.src;
+    imgEl.alt = activeImg.alt || '';
+
+    const hasMultiple = currentShots.length > 1;
+    prevBtn.hidden = !hasMultiple;
+    nextBtn.hidden = !hasMultiple;
+  }
+
+  function openLightbox(shots, index) {
+    currentShots = shots;
+    currentIndex = index;
+    renderShot();
+
+    lightbox.hidden = false;
+    void lightbox.offsetWidth;
+    lightbox.classList.add('is-open');
+  }
+
+  function closeLightbox() {
+    if (lightbox.hidden) return;
+    lightbox.classList.remove('is-open');
+
+    setTimeout(() => {
+      lightbox.hidden = true;
+      imgEl.src = '';
+      resetTransform();
+    }, 250);
+  }
+
+  function showPrev() {
+    if (currentShots.length <= 1) return;
+    currentIndex = (currentIndex - 1 + currentShots.length) % currentShots.length;
+    renderShot();
+  }
+
+  function showNext() {
+    if (currentShots.length <= 1) return;
+    currentIndex = (currentIndex + 1) % currentShots.length;
+    renderShot();
+  }
+
+  function toggleZoom(clientX, clientY) {
+    if (isZoomed) {
+      resetTransform(true);
+      return;
+    }
+
+    const rect = imgEl.getBoundingClientRect();
+    originX = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    originY = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
+
+    isZoomed = true;
+    const initial = clampPan(0, 0);
+    panX = initial.x;
+    panY = initial.y;
+
+    imgEl.style.transformOrigin = `${(originX * 100).toFixed(1)}% ${(originY * 100).toFixed(1)}%`;
+    applyPan(panX, panY);
+    imgEl.classList.add('is-zoomed');
+  }
+
+  // Abre o lightbox ao clicar em qualquer shot
+  document.addEventListener('click', (e) => {
+    const shot = e.target.closest('.project-shot');
+    if (!shot) return;
+
+    const clickedImg = shot.querySelector('img');
+    if (!clickedImg) return;
+
+    const scope = shot.closest('.overlay-body') || document;
+    const allShots = Array.from(scope.querySelectorAll('.project-shot img'));
+    const index = allShots.indexOf(clickedImg);
+
+    openLightbox(allShots, Math.max(0, index));
+  });
+
+  // Swipe sutil + arraste elástico no zoom + clique para zoom
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+
+    isPointerDown = true;
+    hasMoved = false;
+    startX = e.clientX;
+    startY = e.clientY;
+    lastDeltaX = 0;
+    lastDeltaY = 0;
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isPointerDown) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (!hasMoved && Math.hypot(dx, dy) > 8) {
+      hasMoved = true;
+      imgEl.classList.add('is-dragging');
+    }
+
+    if (!hasMoved) return;
+
+    lastDeltaX = dx;
+    lastDeltaY = dy;
+
+    if (isZoomed) {
+      const next = elasticPan(panX + dx, panY + dy);
+      applyPan(next.x, next.y);
+    } else if (currentShots.length > 1) {
+      applyPan(dx * SWIPE_VISUAL_FACTOR, 0);
+    }
+  });
+
+  function handlePointerEnd(e) {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    imgEl.classList.remove('is-dragging');
+
+    if (!hasMoved) {
+      if (e.target === imgEl) {
+        toggleZoom(e.clientX, e.clientY);
+      } else if (e.target.closest('[data-close-lightbox]')) {
+        closeLightbox();
+      }
+      return;
+    }
+
+    if (isZoomed) {
+      const finalPan = clampPan(panX + lastDeltaX, panY + lastDeltaY);
+      panX = finalPan.x;
+      panY = finalPan.y;
+      applyPan(panX, panY);
+    } else {
+      const swipeThreshold = 50;
+      if (lastDeltaX <= -swipeThreshold && currentShots.length > 1) {
+        showNext();
+      } else if (lastDeltaX >= swipeThreshold && currentShots.length > 1) {
+        showPrev();
+      } else {
+        applyPan(0, 0);
+      }
+    }
+  }
+
+  window.addEventListener('pointerup', handlePointerEnd);
+  window.addEventListener('pointercancel', handlePointerEnd);
+
+  window.addEventListener('resize', () => {
+    if (!isZoomed) return;
+    const clamped = clampPan(panX, panY);
+    panX = clamped.x;
+    panY = clamped.y;
+    applyPan(panX, panY);
+  });
+
+  lightbox.querySelectorAll('[data-close-lightbox]').forEach((closer) => {
+    if (closer === stage) return;
+    closer.addEventListener('click', closeLightbox);
+  });
+
+  prevBtn.addEventListener('click', showPrev);
+  nextBtn.addEventListener('click', showNext);
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('is-open')) return;
+
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') showPrev();
+    if (e.key === 'ArrowRight') showNext();
+  });
+}
+
+initLightbox();
