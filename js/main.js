@@ -1,3 +1,5 @@
+import { initProjects } from './render-projects.js';
+
 function updateClock() {
   const clockEl = document.getElementById('local-clock');
   if (!clockEl) return;
@@ -63,7 +65,7 @@ function initCustomCursor() {
     cursor.classList.add('is-visible');
 
     const isCard = e.target.closest('.work-card, .project-related-card');
-    const isInteractive = e.target.closest('a, button, .btn, [role="button"], .project-shot, .lightbox-img');
+    const isInteractive = e.target.closest('a, button, .btn, [role="button"], .project-hero-media, .project-shot, .lightbox-img');
 
     cursor.classList.toggle('is-card', Boolean(isCard));
     cursor.classList.toggle('is-button', !isCard && Boolean(isInteractive));
@@ -101,6 +103,7 @@ function initCustomCursor() {
 }
 
 initCustomCursor();
+initProjects();
 
 function initMagneticCards() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -207,34 +210,6 @@ function initStickyMobileNav() {
 }
 
 initStickyMobileNav();
-
-function initMasonryGrid() {
-  const grid = document.querySelector('.works-grid');
-  if (!grid) return;
-
-  function resizeCards() {
-    const cards = grid.querySelectorAll('.work-card');
-    cards.forEach((card) => {
-      if (card.hidden) return;
-      const contentHeight = card.getBoundingClientRect().height;
-      const rowSpan = Math.ceil(contentHeight + 16);
-      card.style.gridRowEnd = `span ${rowSpan}`;
-    });
-  }
-
-  grid.querySelectorAll('img').forEach((img) => {
-    if (img.complete) {
-      resizeCards();
-    } else {
-      img.addEventListener('load', resizeCards);
-    }
-  });
-
-  window.addEventListener('resize', resizeCards);
-  resizeCards();
-}
-
-initMasonryGrid();
 
 function initTabs() {
   const navButtons = document.querySelectorAll('.sidebar-nav [data-tab]');
@@ -358,9 +333,9 @@ function initOverlays() {
     document.documentElement.style.setProperty('--scrollbar-width', `${scrollbarWidth}px`);
 
     overlay.hidden = false;
+    document.documentElement.classList.add('has-overlay');
     document.body.classList.add('has-overlay');
 
-    // Força reflow para disparar a transição CSS
     void overlay.offsetWidth;
     overlay.classList.add('is-open');
 
@@ -377,6 +352,7 @@ function initOverlays() {
     setTimeout(() => {
       overlay.hidden = true;
       if (!document.querySelector('.overlay.is-open')) {
+        document.documentElement.classList.remove('has-overlay');
         document.body.classList.remove('has-overlay');
         document.documentElement.style.removeProperty('--scrollbar-width');
       }
@@ -606,14 +582,14 @@ function initLightbox() {
 
   // Abre o lightbox ao clicar em qualquer shot
   document.addEventListener('click', (e) => {
-    const shot = e.target.closest('.project-shot');
+    const shot = e.target.closest('.project-shot, .project-hero-media');
     if (!shot) return;
 
     const clickedImg = shot.querySelector('img');
     if (!clickedImg) return;
 
     const scope = shot.closest('.overlay-body') || document;
-    const allShots = Array.from(scope.querySelectorAll('.project-shot img'));
+    const allShots = Array.from(scope.querySelectorAll('.project-hero-media img, .project-shot img'));
     const index = allShots.indexOf(clickedImg);
 
     openLightbox(allShots, Math.max(0, index));

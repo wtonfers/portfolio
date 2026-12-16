@@ -116,16 +116,20 @@
 
 /* Grid de Projetos (Works) */
 .works-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-auto-rows: 1px;
-  column-gap: 16px;
-  row-gap: 0;
-  align-items: start;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.works-column {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .work-card {
-  margin-bottom: 16px;
   position: relative;
   display: block;
   text-decoration: none;
@@ -151,10 +155,14 @@
   height: auto;
 }
 
-/* Mobile: 1 coluna com 16px de gap */
+/* Mobile: 1 coluna */
 @media (max-width: 768px) {
   .works-grid {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+
+  .works-column {
+    width: 100%;
   }
 }
 
@@ -564,12 +572,10 @@ hr.is-vertical {
 }
 
 /* Overlays (Drawers) */
-body.has-overlay {
+html.has-overlay {
   overflow: hidden;
-  padding-right: var(--scrollbar-width, 0px);
 }
 
-/* Compensa também o menu fixo caso a janela esteja em largura de tablet com barra de rolagem */
 @media (max-width: 1024px) {
   body.has-overlay .sidebar-nav.is-stuck {
     padding-right: calc(24px + var(--scrollbar-width, 0px));
@@ -588,6 +594,9 @@ body.has-overlay {
   z-index: 100;
   display: flex;
   justify-content: flex-end;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  overflow: hidden;
   pointer-events: none;
 }
 
@@ -827,6 +836,12 @@ body.has-overlay {
 .project-hero-media {
   background-color: var(--neutral-100);
   overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.project-hero-media:hover {
+  transform: scale(1.02);
 }
 
 .project-hero-media img {

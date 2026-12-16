@@ -9,8 +9,16 @@ html {
   font-stretch: 100%;
   font-variation-settings: "wdth" 100;
   background-color: #ffffff;
-  color: var(--neutral-950);
+  color: var(--neutral-900);
   -webkit-font-smoothing: antialiased;
+}
+
+html.has-overlay {
+  overflow: hidden;
+}
+
+body.has-overlay {
+  padding-right: var(--scrollbar-width, 0px);
 }
 
 img {
