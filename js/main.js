@@ -443,6 +443,12 @@ function initLightbox() {
   let lastDeltaX = 0;
   let lastDeltaY = 0;
 
+  imgEl.addEventListener('transitionend', (e) => {
+    if (e.propertyName === 'transform') {
+      imgEl.classList.remove('is-zooming');
+    }
+  });
+
   function getPanBounds() {
     const stageStyle = getComputedStyle(stage);
     const padX = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
@@ -501,10 +507,15 @@ function initLightbox() {
   }
 
   function resetTransform(keepOrigin = false) {
+    if (isZoomed) {
+      imgEl.classList.add('is-zooming');
+    }
+
     isZoomed = false;
     panX = 0;
     panY = 0;
     imgEl.classList.remove('is-zoomed', 'is-dragging');
+    imgEl.style.removeProperty('--lb-scale');
     applyPan(0, 0);
 
     if (!keepOrigin) {
@@ -561,6 +572,8 @@ function initLightbox() {
   }
 
   function toggleZoom(clientX, clientY) {
+    imgEl.classList.add('is-zooming');
+
     if (isZoomed) {
       resetTransform(true);
       return;
@@ -576,6 +589,7 @@ function initLightbox() {
     panY = initial.y;
 
     imgEl.style.transformOrigin = `${(originX * 100).toFixed(1)}% ${(originY * 100).toFixed(1)}%`;
+    imgEl.style.setProperty('--lb-scale', String(ZOOM_SCALE));
     applyPan(panX, panY);
     imgEl.classList.add('is-zoomed');
   }

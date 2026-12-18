@@ -1,11 +1,150 @@
 import { projects } from './projects/index.js';
 
+const TYPOGRAPHY_PHRASES = [
+  'Um pequeno jabuti xereta viu dez cegonhas felizes.',
+  'Bancos fúteis pagavam-lhe queijo, whisky e xadrez.',
+  'A forma segue a função, mas a tipografia dá o tom.',
+  'Cada glifo desenha o ritmo da leitura na tela.',
+  'Boas interfaces equilibram precisão técnica e leveza.',
+  'Clareza visual transforma complexidade em fluidez.',
+  'Jovem ex-químico, zangado, bebeu whisky e fez pauta.',
+  'Luís arguto fazia queixas de wagnerianismo público.',
+];
+
+let lastPhrase = '';
+
+function getRandomTypographyPhrase() {
+  if (TYPOGRAPHY_PHRASES.length <= 1) return TYPOGRAPHY_PHRASES[0] || '';
+
+  let chosen = '';
+  do {
+    const index = Math.floor(Math.random() * TYPOGRAPHY_PHRASES.length);
+    chosen = TYPOGRAPHY_PHRASES[index];
+  } while (chosen === lastPhrase);
+
+  lastPhrase = chosen;
+  return chosen;
+}
+
+function renderSingleImage(img) {
+  return `
+    <figure class="project-shot">
+      <img src="${img.src}" alt="${img.alt || ''}" loading="lazy" data-lightbox />
+      ${img.caption ? `<figcaption>${img.caption}</figcaption>` : ''}
+    </figure>
+  `;
+}
+
+function renderBlocks(blocks = []) {
+  return blocks
+    .map((block) => {
+      switch (block.type) {
+        case 'hr':
+          return block.vertical ? `<hr class="is-vertical">` : `<hr>`;
+
+        case 'title':
+          return `<h4 class="project-section-title font-condensed">${block.text}</h4>`;
+
+        case 'subtitle':
+          return `<h5 class="project-subtitle font-condensed">${block.text}</h5>`;
+
+        case 'lead':
+          return `<p class="project-lead font-expanded">${block.text}</p>`;
+
+        case 'text': {
+          const items = Array.isArray(block.text) ? block.text : [block.text];
+          return items
+            .map((p) => `<p class="project-paragraph font-normal">${p}</p>`)
+            .join('');
+        }
+
+        case 'callout':
+          return `
+            <aside class="project-callout">
+              ${block.title ? `<h4 class="project-callout-title font-condensed">${block.title}</h4>` : ''}
+              <p class="project-callout-text font-normal">${block.text}</p>
+            </aside>
+          `;
+
+        case 'image':
+          return renderSingleImage(block);
+
+        case 'images':
+          return (block.images || []).map((img) => renderSingleImage(img)).join('');
+
+        case 'grid':
+          return `
+            <div class="project-shots-grid">
+              ${(block.images || []).map((img) => renderSingleImage(img)).join('')}
+            </div>
+          `;
+
+        case 'typography': {
+          const phrase = block.phrase || getRandomTypographyPhrase();
+          const variationStyle = block.fontVariationSettings
+            ? `font-variation-settings: ${block.fontVariationSettings};`
+            : '';
+
+          return `
+            <div class="project-typography" style="font-family: ${block.fontFamily || 'inherit'}; ${variationStyle}">
+              <span class="project-typography-glyph" aria-hidden="true">Aa</span>
+              <div class="project-typography-content">
+                <p class="project-typography-name">${block.name}</p>
+                ${phrase ? `<p class="project-typography-phrase">${phrase}</p>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        case 'colors': {
+          const groups = block.groups || [];
+          if (!groups.length) return '';
+
+          return `
+            <div class="project-colors">
+              ${groups
+                .map((group) => {
+                  const mainSwatch =
+                    group.swatches.find((s) => s.isMain) || group.swatches[0];
+
+                  return `
+                    <div class="project-color-group">
+                      ${group.group ? `<h5 class="project-color-name font-condensed">${group.group}</h5>` : ''}
+                      <div class="project-color-bar">
+                        ${group.swatches
+                          .map((swatch) => {
+                            const fill = swatch.gradient || swatch.hex;
+                            const label = [swatch.name, swatch.hex].filter(Boolean).join(' · ');
+                            return `<span class="project-color-swatch ${swatch.isMain ? 'is-main' : ''}" style="background: ${fill};" title="${label}"></span>`;
+                          })
+                          .join('')}
+                      </div>
+                      ${
+                        mainSwatch?.hex
+                          ? `<div class="project-color-codes">
+                              <span><span class="project-color-label">HEX</span> <span class="project-color-value">${mainSwatch.hex}</span></span>
+                            </div>`
+                          : ''
+                      }
+                    </div>`;
+                })
+                .join('')}
+            </div>
+          `;
+        }
+
+        default:
+          return '';
+      }
+    })
+    .join('');
+}
+
 export function initProjects() {
   const columns = document.querySelectorAll('.works-grid .works-column');
   const overlay = document.getElementById('overlay-projeto');
   if (!columns.length) return;
 
-  // 1. Limpa os placeholders e distribui os cards nas duas colunas
   columns.forEach((col) => (col.innerHTML = ''));
 
   projects.forEach((project, index) => {
@@ -30,22 +169,23 @@ export function initProjects() {
   const headerTitle = overlay.querySelector('.overlay-title');
   const bodyContainer = overlay.querySelector('.overlay-body');
 
-  // 2. Renderiza os detalhes do projeto dentro do #overlay-projeto
   function renderProjectDetails(projectId) {
     const project = projects.find((p) => p.id === projectId) || projects[0];
     if (!project || !bodyContainer) return;
 
-    // Carrega fonte do Google Fonts sob demanda (sem duplicar no <head>)
-    if (project.typography?.googleFont) {
-      const linkId = `font-${project.id}`;
-      if (!document.getElementById(linkId)) {
-        const link = document.createElement('link');
-        link.id = linkId;
-        link.rel = 'stylesheet';
-        link.href = `https://fonts.googleapis.com/css2?family=${project.typography.googleFont}&display=swap`;
-        document.head.appendChild(link);
+    // Carrega fontes do Google Fonts declaradas nos blocos de tipografia
+    (project.blocks || []).forEach((block, i) => {
+      if (block.type === 'typography' && block.googleFont) {
+        const linkId = `font-${project.id}-${i}`;
+        if (!document.getElementById(linkId)) {
+          const link = document.createElement('link');
+          link.id = linkId;
+          link.rel = 'stylesheet';
+          link.href = `https://fonts.googleapis.com/css2?family=${block.googleFont}&display=swap`;
+          document.head.appendChild(link);
+        }
       }
-    }
+    });
 
     if (headerTitle) {
       headerTitle.textContent = project.headerTitle || project.title;
@@ -55,99 +195,6 @@ export function initProjects() {
       ? `<ul class="project-meta font-condensed">
           ${project.meta.map((item) => `<li>${item.label}: ${item.value}</li>`).join('')}
         </ul>`
-      : '';
-
-    const paragraphsHTML = project.paragraphs?.length
-      ? project.paragraphs
-          .map((p) => `<p class="project-paragraph font-normal">${p}</p>`)
-          .join('')
-      : '';
-
-    const calloutHTML = project.callout
-      ? `<aside class="project-callout">
-          ${project.callout.title ? `<h4 class="project-callout-title font-condensed">${project.callout.title}</h4>` : ''}
-          <p class="project-callout-text font-normal">${project.callout.text}</p>
-        </aside>`
-      : '';
-
-    const typographyHTML = project.typography
-      ? `<hr>
-        <h4 class="project-section-title font-condensed">Tipografia</h4>
-        <div class="project-typography" style="font-family: ${project.typography.fontFamily || 'inherit'};">
-          <span class="project-typography-glyph" aria-hidden="true">Aa</span>
-          <div class="project-typography-content">
-            <p class="project-typography-name">${project.typography.name}</p>
-            ${project.typography.phrase ? `<p class="project-typography-phrase">${project.typography.phrase}</p>` : ''}
-          </div>
-        </div>`
-      : '';
-
-    const colorsHTML = project.colors?.length
-      ? `<hr>
-        <h4 class="project-section-title font-condensed">Cores</h4>
-        <div class="project-colors">
-          ${project.colors
-            .map((group) => {
-              const mainSwatch =
-                group.swatches.find((s) => s.isMain) || group.swatches[0];
-
-              return `
-              <div class="project-color-group">
-                ${group.group ? `<h5 class="project-color-name font-condensed">${group.group}</h5>` : ''}
-                <div class="project-color-bar">
-                  ${group.swatches
-                    .map((swatch) => {
-                      const fill = swatch.gradient || swatch.hex;
-                      const label = [swatch.name, swatch.hex].filter(Boolean).join(' · ');
-                      return `<span class="project-color-swatch ${swatch.isMain ? 'is-main' : ''}" style="background: ${fill};" title="${label}"></span>`;
-                    })
-                    .join('')}
-                </div>
-                ${
-                  mainSwatch?.hex
-                    ? `<div class="project-color-codes">
-                        <span><span class="project-color-label">HEX</span> <span class="project-color-value">${mainSwatch.hex}</span></span>
-                      </div>`
-                    : ''
-                }
-              </div>`;
-            })
-            .join('')}
-        </div>`
-      : '';
-
-    const shotsHTML = project.shots?.length
-      ? `<hr>
-        <h4 class="project-section-title font-condensed">Shots</h4>
-        ${project.shots
-          .map((shot) => {
-            if (shot.hr) {
-              return shot.hr === 'vertical' ? `<hr class="is-vertical">` : `<hr>`;
-            }
-
-            if (shot.columns === 2 && shot.images?.length) {
-              return `
-                ${shot.subtitle ? `<h5 class="project-subtitle font-condensed">${shot.subtitle}</h5>` : ''}
-                <div class="project-shots-grid">
-                  ${shot.images
-                    .map(
-                      (img) => `
-                      <figure class="project-shot">
-                        <img src="${img.src}" alt="${img.alt || ''}" data-lightbox />
-                      </figure>`
-                    )
-                    .join('')}
-                </div>`;
-            }
-
-            return `
-              ${shot.subtitle ? `<h5 class="project-subtitle font-condensed">${shot.subtitle}</h5>` : ''}
-              <figure class="project-shot">
-                <img src="${shot.src}" alt="${shot.alt || ''}" data-lightbox />
-                ${shot.caption ? `<figcaption>${shot.caption}</figcaption>` : ''}
-              </figure>`;
-          })
-          .join('')}`
       : '';
 
     const relatedProjects = (project.related || [])
@@ -161,7 +208,7 @@ export function initProjects() {
           ${relatedProjects
             .map(
               (rel) => `
-              <button type="button" class="project-related-card" data-project-id="${rel.id}" data-project="${rel.id}">
+              <button type="button" class="project-related-card" data-project-id="${rel.id}>
                 <img src="${rel.cover}" alt="${rel.title}" loading="lazy" />
               </button>`
             )
@@ -177,17 +224,11 @@ export function initProjects() {
       </figure>
       ${metaHTML}
       <hr>
-      ${project.lead ? `<p class="project-lead font-expanded">${project.lead}</p>` : ''}
-      ${paragraphsHTML}
-      ${calloutHTML}
-      ${typographyHTML}
-      ${colorsHTML}
-      ${shotsHTML}
+      ${renderBlocks(project.blocks)}
       ${relatedHTML}
     `;
   }
 
-  // 3. Atualiza o overlay ao clicar em um card da grade ou em "Veja outros projetos"
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-project-id]');
     if (!trigger) return;

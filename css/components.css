@@ -1173,7 +1173,8 @@ html.has-overlay {
   object-fit: contain;
   cursor: zoom-in;
   transform: translate3d(var(--lb-x), var(--lb-y), 0) scale(var(--lb-scale));
-  transition: transform 0.25s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  backface-visibility: hidden;
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -1183,8 +1184,12 @@ html.has-overlay {
 }
 
 .lightbox.is-open .lightbox-img.is-zoomed {
-  --lb-scale: 1.75;
   cursor: zoom-out;
+}
+
+.lightbox-img.is-zooming,
+.lightbox-img.is-dragging {
+  will-change: transform;
 }
 
 .lightbox-img.is-dragging {
