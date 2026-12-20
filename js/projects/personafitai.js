@@ -1,13 +1,14 @@
 export default {
   id: 'personafitai',
-  category: 'UI Design',
+  category: ['UI Design', 'Branding'],
   title: 'Personafit.ai',
-  cover: 'assets/projects/personafitai/personafitai-cover-vertical.png',
-  hero: 'assets/projects/personafitai/personafitai-cover-horizontal.png',
+  cover: 'assets/projects/personafitai/personafitai-cover.png',
+  hero: 'assets/projects/personafitai/personafitai-hero.png',
 
   meta: [
     { label: 'Cliente', value: 'Verstand Technologies' },
     { label: 'Escopo', value: 'Interface & Design System' },
+    { label: 'Ferramentas', value: 'Figma' },
     { label: 'Ano', value: '2024' },
   ],
 
@@ -91,40 +92,37 @@ export default {
     {
       type: 'image',
       src: 'assets/projects/personafitai/personafitai-skeleton.png',
-      alt: 'Esqueleto da logo P+F',
+      alt: 'Esqueleto da logo P+F.',
     },
-
     { type: 'subtitle', text: 'Variantes' },
     {
       type: 'images',
       images: [
         {
           src: 'assets/projects/personafitai/personafitai1.png',
-          alt: 'Logo com fundo colorido',
+          alt: 'Logo com fundo colorido.',
         },
         {
           src: 'assets/projects/personafitai/personafitai2.png',
-          alt: 'Logo com fundo claro',
+          alt: 'Logo com fundo claro.',
         },
         {
           src: 'assets/projects/personafitai/personafitai3.png',
-          alt: 'Logo com fundo escuro',
+          alt: 'Logo com fundo escuro.',
         },
       ],
     },
-
     { type: 'subtitle', text: 'Exploração de Botões' },
     {
       type: 'image',
       src: 'assets/projects/personafitai/personafitai4.png',
-      alt: 'Mosaico de diferentes tipos de botões pensados para o projeto',
+      alt: 'Mosaico de diferentes tipos de botões pensados para o projeto.',
     },
-
     { type: 'subtitle', text: 'Exemplo de Uso' },
     {
       type: 'image',
       src: 'assets/projects/personafitai/personafitai5.png',
-      alt: 'Uma imagem preto e branco como exemplo de uso da logo e símbolo do Personafit.ai',
+      alt: 'Uma imagem preto e branco como exemplo de uso da logo e símbolo do Personafit.ai.',
     },
   ],
 

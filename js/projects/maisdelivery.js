@@ -1,13 +1,14 @@
 export default {
   id: 'maisdelivery',
-  category: 'UX/UI Design',
+  category: ['UX/UI Design', 'Branding'],
   title: 'Mais Delivery',
-  cover: 'assets/projects/mais-delivery/mais-delivery-cover-vertical.png',
-  hero: 'assets/projects/mais-delivery/mais-delivery-cover-horizontal.png',
+  cover: 'assets/projects/mais-delivery/mais-delivery-cover.png',
+  hero: 'assets/projects/mais-delivery/mais-delivery-hero.png',
 
   meta: [
     { label: 'Tipo', value: 'Estudo de Caso' },
     { label: 'Escopo', value: 'UI/UX & Identidade Visual' },
+    { label: 'Ferramentas', value: 'Figma' },
     { label: 'Ano', value: '2026' },
   ],
 
@@ -93,7 +94,7 @@ export default {
     {
       type: 'image',
       src: 'assets/projects/mais-delivery/mais-delivery-persona-2.png',
-      alt: 'Imagem de um homem com uma lista de caracteristicas que moldam sua persona.',
+      alt: 'Imagem de um homem com uma lista de características que moldam sua persona.',
     },
 
     { type: 'hr', vertical: true },

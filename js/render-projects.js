@@ -191,6 +191,10 @@ export function initProjects() {
       headerTitle.textContent = project.headerTitle || project.title;
     }
 
+    const categoryLabel = Array.isArray(project.category)
+      ? project.category.join(' • ')
+      : project.category;
+
     const metaHTML = project.meta?.length
       ? `<ul class="project-meta font-condensed">
           ${project.meta.map((item) => `<li>${item.label}: ${item.value}</li>`).join('')}
@@ -208,7 +212,7 @@ export function initProjects() {
           ${relatedProjects
             .map(
               (rel) => `
-              <button type="button" class="project-related-card" data-project-id="${rel.id}>
+              <button type="button" class="project-related-card" data-project-id="${rel.id}">
                 <img src="${rel.cover}" alt="${rel.title}" loading="lazy" />
               </button>`
             )
@@ -217,7 +221,7 @@ export function initProjects() {
       : '';
 
     bodyContainer.innerHTML = `
-      ${project.category ? `<p class="project-category font-expanded">${project.category}</p>` : ''}
+      ${categoryLabel ? `<p class="project-category font-expanded">${categoryLabel}</p>` : ''}
       <h3 class="project-title font-expanded">${project.title}</h3>
       <figure class="project-hero-media">
         <img src="${project.hero || project.cover}" alt="${project.title}" data-lightbox />

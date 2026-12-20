@@ -423,9 +423,12 @@ function initLightbox() {
   const prevBtn = lightbox.querySelector('[data-prev-lightbox]');
   const nextBtn = lightbox.querySelector('[data-next-lightbox]');
 
-  const ZOOM_SCALE = 1.75;
   const RUBBER_RESISTANCE = 0.35;
   const SWIPE_VISUAL_FACTOR = 0.25;
+
+  function getZoomScale() {
+    return window.innerWidth <= 768 ? 2.75 : 1.75;
+  }
 
   let currentShots = [];
   let currentIndex = 0;
@@ -450,6 +453,7 @@ function initLightbox() {
   });
 
   function getPanBounds() {
+    const zoomScale = getZoomScale();
     const stageStyle = getComputedStyle(stage);
     const padX = parseFloat(stageStyle.paddingLeft) + parseFloat(stageStyle.paddingRight);
     const padY = parseFloat(stageStyle.paddingTop) + parseFloat(stageStyle.paddingBottom);
@@ -459,21 +463,21 @@ function initLightbox() {
 
     const baseW = imgEl.offsetWidth;
     const baseH = imgEl.offsetHeight;
-    const scaledW = baseW * ZOOM_SCALE;
-    const scaledH = baseH * ZOOM_SCALE;
+    const scaledW = baseW * zoomScale;
+    const scaledH = baseH * zoomScale;
 
     let minX = 0;
     let maxX = 0;
     if (scaledW > containerW) {
-      minX = originX * baseW * (ZOOM_SCALE - 1) + (containerW + baseW) / 2 - scaledW;
-      maxX = originX * baseW * (ZOOM_SCALE - 1) - (containerW - baseW) / 2;
+      minX = originX * baseW * (zoomScale - 1) + (containerW + baseW) / 2 - scaledW;
+      maxX = originX * baseW * (zoomScale - 1) - (containerW - baseW) / 2;
     }
 
     let minY = 0;
     let maxY = 0;
     if (scaledH > containerH) {
-      minY = originY * baseH * (ZOOM_SCALE - 1) + (containerH + baseH) / 2 - scaledH;
-      maxY = originY * baseH * (ZOOM_SCALE - 1) - (containerH - baseH) / 2;
+      minY = originY * baseH * (zoomScale - 1) + (containerH + baseH) / 2 - scaledH;
+      maxY = originY * baseH * (zoomScale - 1) - (containerH - baseH) / 2;
     }
 
     return { minX, maxX, minY, maxY };
@@ -579,6 +583,7 @@ function initLightbox() {
       return;
     }
 
+    const zoomScale = getZoomScale();
     const rect = imgEl.getBoundingClientRect();
     originX = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
     originY = Math.min(1, Math.max(0, (clientY - rect.top) / rect.height));
@@ -589,7 +594,7 @@ function initLightbox() {
     panY = initial.y;
 
     imgEl.style.transformOrigin = `${(originX * 100).toFixed(1)}% ${(originY * 100).toFixed(1)}%`;
-    imgEl.style.setProperty('--lb-scale', String(ZOOM_SCALE));
+    imgEl.style.setProperty('--lb-scale', String(zoomScale));
     applyPan(panX, panY);
     imgEl.classList.add('is-zoomed');
   }
@@ -681,6 +686,7 @@ function initLightbox() {
 
   window.addEventListener('resize', () => {
     if (!isZoomed) return;
+    imgEl.style.setProperty('--lb-scale', String(getZoomScale()));
     const clamped = clampPan(panX, panY);
     panX = clamped.x;
     panY = clamped.y;

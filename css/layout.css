@@ -88,6 +88,7 @@ ul, ol {
   grid-template-columns: var(--sidebar-width) 1fr;
   max-width: var(--max-width);
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   animation: siteFadeIn 1s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -217,6 +218,8 @@ ul, ol {
 .main-content {
   padding: 0 24px;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .tab-panel {
@@ -262,6 +265,7 @@ ul, ol {
 
 /* Footer */
 .site-footer {
+  margin-top: auto;
   padding-bottom: 24px;
 }
 

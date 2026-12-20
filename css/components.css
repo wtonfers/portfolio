@@ -135,7 +135,7 @@
   text-decoration: none;
   color: inherit;
   background-color: var(--neutral-100);
-  cursor: none;
+  cursor: pointer;
   will-change: transform;
   transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1);
 }
@@ -166,60 +166,71 @@
   }
 }
 
-/* Cursor personalizado */
+/* Cursor personalizado (apenas dispositivos com mouse/hover preciso) */
 .custom-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  mix-blend-mode: difference;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
-  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.2s ease,
-              background-color 0.2s ease;
+  display: none;
 }
 
-.custom-cursor.is-visible {
-  opacity: 1;
-}
+@media (hover: hover) and (pointer: fine) {
+  .work-card,
+  .project-related-card {
+    cursor: none;
+  }
 
-/* Hover em botões e links (24px negativo) */
-.custom-cursor.is-button {
-  width: 24px;
-  height: 24px;
-}
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    mix-blend-mode: difference;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
+    transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease,
+                background-color 0.2s ease;
+  }
 
-/* Hover em cards de projeto (64px branco sólido + ícone) */
-.custom-cursor.is-card {
-  width: 64px;
-  height: 64px;
-  mix-blend-mode: normal;
-  background-color: #ffffff;
-  color: var(--neutral-900);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-}
+  .custom-cursor.is-visible {
+    opacity: 1;
+  }
 
-.custom-cursor svg {
-  width: 24px;
-  height: 24px;
-  opacity: 0;
-  transform: scale(0.5);
-  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
+  /* Hover em botões e links (24px negativo) */
+  .custom-cursor.is-button {
+    width: 24px;
+    height: 24px;
+  }
 
-.custom-cursor.is-card svg {
-  opacity: 1;
-  transform: scale(1);
+  /* Hover em cards de projeto (64px branco sólido + ícone) */
+  .custom-cursor.is-card {
+    width: 64px;
+    height: 64px;
+    mix-blend-mode: normal;
+    background-color: #ffffff;
+    color: var(--neutral-900);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  .custom-cursor svg {
+    width: 24px;
+    height: 24px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .custom-cursor.is-card svg {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 /* Sobre — Seção Principal */
@@ -572,10 +583,6 @@ hr.is-vertical {
 }
 
 /* Overlays (Drawers) */
-html.has-overlay {
-  overflow: hidden;
-}
-
 @media (max-width: 1024px) {
   body.has-overlay .sidebar-nav.is-stuck {
     padding-right: calc(24px + var(--scrollbar-width, 0px));
@@ -1101,7 +1108,7 @@ html.has-overlay {
   border: none;
   background-color: var(--neutral-100);
   overflow: hidden;
-  cursor: none;
+  cursor: pointer;
   transition: transform 0.2s ease;
 }
 
