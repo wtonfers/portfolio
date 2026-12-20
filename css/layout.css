@@ -361,16 +361,26 @@ ul, ol {
 @media (max-width: 768px) {
   .sidebar {
     padding: 0 16px;
+    overflow-x: hidden;
+  }
+
+  .sidebar-meta,
+  .sidebar-socials {
+    min-width: 0;
   }
 
   .sidebar-meta {
-    gap: 8px;
+    gap: 12px;
     padding: 16px 12px 0 0;
   }
 
   .sidebar-socials {
-    gap: 8px;
+    position: relative;
+    z-index: 2;
+    gap: 12px;
     padding: 16px 0 0 0;
+    justify-self: end;
+    align-self: center;
   }
 
   .sidebar-avatar {
