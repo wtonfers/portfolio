@@ -204,7 +204,7 @@ ul, ol {
   color: var(--neutral-900);
 }
 
-.sidebar-socials {
+.sidebar-links {
   grid-column: 1 / -1;
   grid-row: 5;
   align-self: end;
@@ -311,7 +311,7 @@ ul, ol {
     padding: 24px 16px 0 0;
   }
 
-  .sidebar-socials {
+  .sidebar-links {
     grid-column: 2;
     grid-row: 1;
     align-self: center;
@@ -365,7 +365,7 @@ ul, ol {
   }
 
   .sidebar-meta,
-  .sidebar-socials {
+  .sidebar-links {
     min-width: 0;
   }
 
@@ -374,7 +374,7 @@ ul, ol {
     padding: 16px 12px 0 0;
   }
 
-  .sidebar-socials {
+  .sidebar-links {
     position: relative;
     z-index: 2;
     gap: 12px;
