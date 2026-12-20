@@ -359,28 +359,21 @@ ul, ol {
 
 /* Mobile */
 @media (max-width: 768px) {
-  .sidebar {
-    padding: 0 16px;
-    overflow-x: hidden;
+  #local-clock {
+    display: none;
   }
 
-  .sidebar-meta,
-  .sidebar-links {
-    min-width: 0;
+  .sidebar {
+    padding: 0 16px;
   }
 
   .sidebar-meta {
-    gap: 12px;
-    padding: 16px 12px 0 0;
+    padding: 16px 16px 0 0;
   }
 
   .sidebar-links {
-    position: relative;
-    z-index: 2;
-    gap: 12px;
     padding: 16px 0 0 0;
-    justify-self: end;
-    align-self: center;
+    white-space: nowrap;
   }
 
   .sidebar-avatar {
