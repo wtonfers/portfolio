@@ -364,10 +364,12 @@ ul, ol {
   }
 
   .sidebar-meta {
+    gap: 8px;
     padding: 16px 12px 0 0;
   }
 
   .sidebar-socials {
+    gap: 8px;
     padding: 16px 0 0 0;
   }
 
@@ -417,5 +419,10 @@ ul, ol {
     top: 56px;
     margin: 0 -16px;
     padding: 16px;
+    gap: 8px;
+  }
+
+  .content-actions--wide {
+    gap: 8px;
   }
 }

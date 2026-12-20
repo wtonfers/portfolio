@@ -322,6 +322,12 @@ document.addEventListener('dragstart', (event) => {
   }
 });
 
+document.addEventListener('click', (e) => {
+  if (e.detail === 0) return;
+  const btn = e.target.closest('.btn');
+  if (btn) btn.blur();
+});
+
 function initOverlays() {
   const openTriggers = document.querySelectorAll('[data-open-overlay]');
   if (!openTriggers.length) return;

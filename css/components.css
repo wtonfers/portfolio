@@ -21,10 +21,16 @@
     border-color 0.2s ease;
 }
 
-.btn:hover,
 .btn:focus-visible {
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+  }
 }
 
 /* 1. Botões Principais */
